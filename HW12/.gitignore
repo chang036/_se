@@ -1,0 +1,7 @@
+env.ps1
+.env
+__pycache__/
+*.pyc
+.venv/
+trace.jsonl
+eval_report.json
