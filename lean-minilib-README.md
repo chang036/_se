@@ -1,4 +1,4 @@
-# README：我從 Lean/minilib 看懂了什麼，以及「為什麼這樣就算證明完畢」
+# 我從 Lean/minilib 看懂了什麼，以及「為什麼這樣就算證明完畢」
 
 ## 這份 README 在回答什麼
 
