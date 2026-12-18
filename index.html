@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang=\"zh-Hant\">
+<head>
+  <meta charset=\"UTF-8\" />
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+  <title>現代軟體工程｜課程作品總入口</title>
+  <meta name=\"description\" content=\"張程翔（chang036）現代軟體工程課程作業與專案總合入口網站。\" />
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --surface:#ffffff;
+      --surface-2:#fbfcfe;
+      --ink:#1f2a37;
+      --muted:#5f6b7a;
+      --line:#e5e9f0;
+      --brand:#2f5f8f;
+      --brand-2:#234a70;
+      --brand-soft:#edf3f8;
+      --accent:#3a7d6b;
+      --accent-soft:#eef6f3;
+      --warn:#8a6a2f;
+      --warn-soft:#faf6ee;
+      --shadow:0 1px 2px rgba(31,42,55,.04), 0 6px 18px rgba(31,42,55,.04);
+      --radius:14px;
+      --radius-sm:10px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",\"Segoe UI\",sans-serif;
+      color:var(--ink);
+      background:var(--bg);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+    .topbar{
+      position:sticky;top:0;z-index:30;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:saturate(120%) blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      min-height:64px;padding:10px 0;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;min-width:0;
+      color:var(--ink);text-decoration:none;
+    }
+    .brand-mark{
+      width:36px;height:36px;border-radius:10px;
+      background:linear-gradient(180deg,#3a6ea5,#2f5f8f);
+      color:#fff;display:grid;place-items:center;
+      font-weight:700;font-size:15px;letter-spacing:.5px;flex:0 0 auto;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .brand-title{font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap}
+    .brand-sub{font-size:12px;color:var(--muted);white-space:nowrap}
+    .brand-text{min-width:0}
+    .nav{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+    .nav a{
+      color:var(--muted);font-size:14px;padding:8px 2px;
+      border-bottom:2px solid transparent;text-decoration:none;
+    }
+    .nav a:hover{color:var(--ink)}
+    .nav a.active{color:var(--brand);border-bottom-color:var(--brand)}
+    .gh-link{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 14px;border:1px solid var(--line);border-radius:10px;
+      background:#fff;color:var(--ink);font-size:14px;font-weight:600;
+      text-decoration:none;white-space:nowrap;
+    }
+    .gh-link:hover{background:#f9fafb;border-color:#d5dbe5;text-decoration:none}
+    .gh-link svg{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+    .hero{padding:44px 0 28px}
+    .hero-grid{
+      display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch;
+    }
+    .hero-main{
+      background:var(--surface);border:1px solid var(--line);border-radius:20px;
+      padding:34px 34px 30px;box-shadow:var(--shadow);
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:13px;font-weight:700;color:var(--brand);
+      letter-spacing:.6px;margin-bottom:14px;
+    }
+    .eyebrow::before{content:\"\";width:18px;height:2px;background:var(--brand);border-radius:2px}
+    h1{
+      margin:0 0 14px;font-size:34px;line-height:1.25;letter-spacing:.2px;
+      color:#18222e;
+    }
+    .hero-desc{margin:0;color:var(--muted);font-size:16px;max-width:760px}
+    .hero-meta{
+      display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .meta-item{display:flex;gap:8px;align-items:baseline;font-size:14px}
+    .meta-label{color:#7a8696;white-space:nowrap}
+    .meta-value{color:var(--ink);font-weight:600}
+    .hero-side{
+      background:var(--surface);border:1px solid var(--line);border-radius:20px;
+      padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;
+    }
+    .side-title{font-size:14px;font-weight:700;color:var(--ink);margin:0}
+    .stat-list{display:grid;gap:10px}
+    .stat{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;background:var(--surface-2);border:1px solid #edf0f4;border-radius:10px;
+    }
+    .stat-label{font-size:14px;color:var(--muted)}
+    .stat-value{font-size:20px;font-weight:700;color:var(--brand);line-height:1}
+    .stat-value small{font-size:12px;font-weight:600;color:#7a8696;margin-left:3px}
+    .side-note{
+      margin-top:auto;padding:14px 14px 12px;background:var(--brand-soft);
+      border-radius:10px;font-size:13px;color:#4f647a;line-height:1.7;
+    }
+    section{padding:18px 0 10px}
+    .section-head{
+      display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+      margin-bottom:18px;flex-wrap:wrap;
+    }
+    .section-head h2{
+      margin:0;font-size:22px;line-height:1.3;color:#1b2633;letter-spacing:.2px;
+    }
+    .section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .section-kicker{
+      font-size:12px;font-weight:700;color:#7a8696;letter-spacing:.8px;
+      text-transform:uppercase;margin-bottom:6px;
+    }
+    .toolbar{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .filter-label{font-size:13px;color:#6b7787;font-weight:600;margin-right:4px}
+    .filter-btn{
+      appearance:none;border:1px solid #dbe2ec;background:#fff;color:var(--muted);
+      padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+      cursor:pointer;transition:.15s ease;font-family:inherit;
+    }
+    .filter-btn:hover{border-color:#bfcadb;color:var(--ink)}
+    .filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+    .count-badge{
+      margin-left:auto;font-size:13px;color:#6b7787;
+      padding:6px 0;
+    }
+    .count-badge strong{color:var(--ink)}
+    .grid{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+    }
+    .card{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+      padding:20px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;min-width:0;
+      transition:box-shadow .18s ease, transform .18s ease;
+    }
+    .card:hover{box-shadow:0 2px 4px rgba(31,42,55,.05), 0 10px 24px rgba(31,42,55,.07);transform:translateY(-1px)}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .card-id{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-width:44px;height:28px;padding:0 10px;border-radius:8px;
+      background:#f0f4f8;color:#49627d;font-size:12px;font-weight:800;letter-spacing:.4px;
+      flex:0 0 auto;
+    }
+    .badge{
+      display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+      font-size:11px;font-weight:700;white-space:nowrap;flex:0 0 auto;
+    }
+    .badge-web{background:#eaf3fb;color:#2f6396}
+    .badge-cli{background:#f3f1ec;color:#6f6248}
+    .badge-sys{background:#eef4f1;color:#3e6f60}
+    .badge-ai{background:#f2eff7;color:#65558a}
+    .badge-ext{background:#f7f2ee;color:#7a5a45}
+    .card h3{margin:0 0 6px;font-size:18px;line-height:1.4;color:#1d2835}
+    .card-desc{margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.75;flex:1 1 auto}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .tag{
+      font-size:11px;color:#5f6d7d;background:#f6f8fa;border:1px solid #eaedf2;
+      padding:3px 8px;border-radius:6px;line-height:1.4;
+    }
+    .card-foot{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-top:auto;padding-top:14px;border-top:1px solid #eef1f5;flex-wrap:wrap;
+    }
+    .links{display:flex;gap:6px 14px;flex-wrap:wrap}
+    .link{
+      font-size:13px;font-weight:600;color:var(--brand);text-decoration:none;
+      display:inline-flex;align-items:center;gap:5px;
+    }
+    .link:hover{text-decoration:underline}
+    .link-muted{color:#6b7787;font-weight:500}
+    .link-demo{color:#2e6f5e}
+    .link-demo .dot{
+      width:7px;height:7px;border-radius:50%;background:#4a9b84;display:inline-block;
+      box-shadow:0 0 0 3px rgba(74,155,132,.12);
+    }
+    .meta-small{font-size:12px;color:#8693a2}
+    .table-wrap{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:var(--shadow);overflow:auto;
+    }
+    table{width:100%;border-collapse:collapse;min-width:720px}
+    th,td{padding:13px 16px;text-align:left;font-size:14px;vertical-align:middle}
+    th{
+      background:#f8fafc;color:#556274;font-weight:700;font-size:13px;
+      border-bottom:1px solid var(--line);white-space:nowrap;
+    }
+    td{border-bottom:1px solid #eef1f5;color:var(--ink)}
+    tr:last-child td{border-bottom:none}
+    tbody tr:hover{background:#fafbfd}
+    .td-num{color:#6b7787;font-weight:600;width:56px}
+    .td-name{font-weight:600;color:#1f2a37}
+    .td-link a{font-weight:600}
+    .pill{
+      display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+      background:#f2f5f8;color:#5f6d7d;
+    }
+    .pill-mid{background:#edf4fb;color:#356799}
+    .pill-fin{background:#eef5f2;color:#3f7463}
+    .pill-ext{background:#f7f2ee;color:#7a5a45}
+    .info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .info-card{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+      padding:20px;box-shadow:var(--shadow);
+    }
+    .info-card h3{margin:0 0 8px;font-size:16px;color:#1f2a37}
+    .info-card p{margin:0;font-size:14px;color:var(--muted);line-height:1.75}
+    .info-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.9}
+    .info-card li{padding-left:2px}
+    footer{
+      margin-top:34px;padding:28px 0 40px;border-top:1px solid var(--line);color:#6b7787;font-size:13px;
+    }
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+    .footer-links{display:flex;gap:14px 18px;flex-wrap:wrap}
+    .footer-links a{color:#5f6d7d}
+    @media (max-width: 1020px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .container{padding:0 18px}
+      .hero{padding:28px 0 18px}
+      .hero-main{padding:24px 20px}
+      h1{font-size:28px}
+      .topbar-inner{align-items:flex-start;flex-direction:column}
+      .nav{order:3;width:100%}
+      .gh-link{align-self:flex-start}
+      .grid{grid-template-columns:1fr}
+      .info-grid{grid-template-columns:1fr}
+      .section-head{margin-bottom:14px}
+      .count-badge{margin-left:0;width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .card{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <header class=\"topbar\">
+    <div class=\"container topbar-inner\">
+      <a class=\"brand\" href=\"#top\" aria-label=\"回到頁面頂部\">
+        <div class=\"brand-mark\">SE</div>
+        <div class=\"brand-text\">
+          <div class=\"brand-title\">現代軟體工程</div>
+          <div class=\"brand-sub\">課程作品總入口</div>
+        </div>
+      </a>
+      <nav class=\"nav\" aria-label=\"主要導覽\">
+        <a href=\"#works\" class=\"active\">作品入口</a>
+        <a href=\"#summary\">課程總表</a>
+        <a href=\"#about\">關於本站</a>
+      </nav>
+      <a class=\"gh-link\" href=\"https://github.com/chang036/_se\" target=\"_blank\" rel=\"noopener noreferrer\">
+        <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z\"/></svg>
+        <span>GitHub Repo</span>
+      </a>
+    </div>
+  </header>
+
+  <main id=\"top\">
+    <section class=\"hero\">
+      <div class=\"container hero-grid\">
+        <div class=\"hero-main\">
+          <div class=\"eyebrow\">COURSE PORTFOLIO</div>
+          <h1>現代軟體工程<br>課程作業與專案總入口</h1>
+          <p class=\"hero-desc\">本頁整理本學期各項作業與專案的成果入口，依主題分類提供原始碼、說明文件與可操作的 Demo 連結，方便快速瀏覽與查閱。</p>
+          <div class=\"hero-meta\">
+            <div class=\"meta-item\"><span class=\"meta-label\">學生</span><span class=\"meta-value\">張程翔</span></div>
+            <div class=\"meta-item\"><span class=\"meta-label\">學號</span><span class=\"meta-value\">111210536</span></div>
+            <div class=\"meta-item\"><span class=\"meta-label\">學期</span><span class=\"meta-value\">115 學年上學期</span></div>
+            <div class=\"meta-item\"><span class=\"meta-label\">GitHub</span><span class=\"meta-value\"><a href=\"https://github.com/chang036/_se\" target=\"_blank\" rel=\"noopener noreferrer\">chang036/_se</a></span></div>
+          </div>
+        </div>
+        <aside class=\"hero-side\" aria-label=\"概覽資訊\">
+          <p class=\"side-title\">作品概覽</p>
+          <div class=\"stat-list\">
+            <div class=\"stat\"><span class=\"stat-label\">收錄作業</span><span class=\"stat-value\">9<small>項</small></span></div>
+            <div class=\"stat\"><span class=\"stat-label\">可直接操作 Demo</span><span class=\"stat-value\">3<small>項</small></span></div>
+            <div class=\"stat\"><span class=\"stat-label\">涵蓋主題</span><span class=\"stat-value\">5<small>類</small></span></div>
+          </div>
+          <div class=\"side-note\">說明：CLI、後端與系統類作業以原始碼與文件為主要入口；HW8 提供可直接開啟的網頁，獨立專案則提供 Repo/README 連結。</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id=\"works\">
+      <div class=\"container\">
+        <div class=\"section-head\">
+          <div>
+            <div class=\"section-kicker\">WORKS</div>
+            <h2>作品入口</h2>
+            <p>依作業類型篩選，快速前往對應的原始碼、說明文件或 Demo。</p>
+          </div>
+        </div>
+
+        <div class=\"toolbar\" role=\"group\" aria-label=\"作品分類篩選\">
+          <span class=\"filter-label\">分類：</span>
+          <button class=\"filter-btn active\" data-filter=\"all\" aria-pressed=\"true\">全部</button>
+          <button class=\"filter-btn\" data-filter=\"web\" aria-pressed=\"false\">Web 應用</button>
+          <button class=\"filter-btn\" data-filter=\"cli\" aria-pressed=\"false\">CLI / 工具</button>
+          <button class=\"filter-btn\" data-filter=\"sys\" aria-pressed=\"false\">系統 / 測試</button>
+          <button class=\"filter-btn\" data-filter=\"ai\" aria-pressed=\"false\">AI / Agent</button>
+          <span class=\"count-badge\">顯示 <strong id=\"countNum\">9</strong> / 9 項</span>
+        </div>
+
+        <div class=\"grid\" id=\"worksGrid\">
+          <!-- HW1 -->
+          <article class=\"card\" data-cat=\"cli\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW1</span>
+              <span class=\"badge badge-cli\">CLI / 工具</span>
+            </div>
+            <h3>curlike</h3>
+            <p class=\"card-desc\">以 Python + httpx 實作的命令列 HTTP 客戶端，對齊 curl 常用情境，重點支援 <code>--json</code>、<code>-T</code> 上傳、<code>--proxy</code> 與 <code>--retry</code>。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Python</span><span class=\"tag\">httpx</span><span class=\"tag\">CLI</span><span class=\"tag\">HTTP</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW1\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW1/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 1 週</span>
+            </div>
+          </article>
+
+          <!-- HW2 -->
+          <article class=\"card\" data-cat=\"web\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW2</span>
+              <span class=\"badge badge-web\">Web 應用</span>
+            </div>
+            <h3>NQU Campus 教務系統</h3>
+            <p class=\"card-desc\">以純 Node.js + 原生前端打造的教務系統示範，包含學生／教師／管理員三種角色，涵蓋選課、課程、成績與教務管理流程。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Node.js</span><span class=\"tag\">Vanilla JS</span><span class=\"tag\">REST API</span><span class=\"tag\">JSON DB</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW2\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW2/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 2 週</span>
+            </div>
+          </article>
+
+          <!-- HW6 -->
+          <article class=\"card\" data-cat=\"sys\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW6</span>
+              <span class=\"badge badge-sys\">系統 / 測試</span>
+            </div>
+            <h3>Docker 微服務示範</h3>
+            <p class=\"card-desc\">使用 Docker Compose 整合 Nginx、PostgreSQL、Node.js、Python（FastAPI）與 Rust（Actix Web）的多服務架構範例。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Docker</span><span class=\"tag\">Nginx</span><span class=\"tag\">FastAPI</span><span class=\"tag\">Actix</span><span class=\"tag\">PostgreSQL</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW6\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW6/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 6 週</span>
+            </div>
+          </article>
+
+          <!-- HW7 -->
+          <article class=\"card\" data-cat=\"sys\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW7</span>
+              <span class=\"badge badge-sys\">系統 / 測試</span>
+            </div>
+            <h3>TodoList 測試專案</h3>
+            <p class=\"card-desc\">以前後端分離的待辦清單專案實作測試流程，結合 Playwright E2E 與 API / 元件測試，練習可驗證的軟體開發。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Rust</span><span class=\"tag\">React</span><span class=\"tag\">Playwright</span><span class=\"tag\">Testing</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW7\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW7/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 7 週</span>
+            </div>
+          </article>
+
+          <!-- HW8 -->
+          <article class=\"card\" data-cat=\"web\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW8</span>
+              <span class=\"badge badge-web\">Web 應用</span>
+            </div>
+            <h3>3C 操作小幫手</h3>
+            <p class=\"card-desc\">面向長輩的手機／電腦／手錶操作教學 PWA。採大字體、一步一步引導、語音朗讀與離線可用設計，降低 3C 使用門檻。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">PWA</span><span class=\"tag\">Vanilla JS</span><span class=\"tag\">Accessibility</span><span class=\"tag\">Offline</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link link-demo\" href=\"https://chang036.github.io/_se/HW8/\" target=\"_blank\" rel=\"noopener noreferrer\"><span class=\"dot\" aria-hidden=\"true\"></span>開啟 Demo</a>
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW8\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+              </div>
+              <span class=\"meta-small\">第 8 週</span>
+            </div>
+          </article>
+
+          <!-- HW9 -->
+          <article class=\"card\" data-cat=\"web\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW9</span>
+              <span class=\"badge badge-web\">Web 應用</span>
+            </div>
+            <h3>匯率換算機</h3>
+            <p class=\"card-desc\">以 React + Vite 建立的匯率換算工具，支援多幣別換算、常用貨幣快速切換與即時更新的互動介面。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">React</span><span class=\"tag\">Vite</span><span class=\"tag\">Exchange Rate</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link link-demo\" href=\"https://chang036.github.io/_se/HW9/dist/\" target=\"_blank\" rel=\"noopener noreferrer\"><span class=\"dot\" aria-hidden=\"true\"></span>開啟 Demo</a>
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW9\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+              </div>
+              <span class=\"meta-small\">第 9 週</span>
+            </div>
+          </article>
+
+          <!-- HW10 -->
+          <article class=\"card\" data-cat=\"cli\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW10</span>
+              <span class=\"badge badge-cli\">CLI / 工具</span>
+            </div>
+            <h3>cfquick</h3>
+            <p class=\"card-desc\">零相依的 Cloudflare CLI 小工具（純 Node.js），可快速查詢帳號/網域、列出 DNS 紀錄與清除快取，安裝與審閱成本低。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Node.js</span><span class=\"tag\">Cloudflare API</span><span class=\"tag\">Zero-dependency</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW10\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW10/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 10 週</span>
+            </div>
+          </article>
+
+                    <!-- HW11 (external) -->
+          <article class="card" data-cat="web">
+            <div class="card-top">
+              <span class="card-id">HW11</span>
+              <span class="badge badge-ext">App / 獨立 Repo</span>
+            </div>
+            <h3>Weather Alarm</h3>
+            <p class="card-desc">獨立於本 repo 的天氣鬧鐘 App 專案（Expo / React Native），本週重點為合併提交作業並整理 README 說明。</p>
+            <div class="tags">
+              <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">Weather</span><span class="tag">獨立專案</span>
+            </div>
+            <div class="card-foot">
+              <div class="links">
+                <a class="link" href="https://github.com/chang036/weather-alarm" target="_blank" rel="noopener noreferrer">原始碼</a>
+                <a class="link link-muted" href="https://github.com/chang036/weather-alarm/blob/master/README.md" target="_blank" rel="noopener noreferrer">README</a>
+              </div>
+              <span class="meta-small">第 11 週</span>
+            </div>
+          </article>
+
+          <!-- HW12 -->
+          <article class="card" data-cat="ai">
+            <div class="card-top">
+              <span class="card-id">HW12</span>
+              <span class="badge badge-ai">AI / Agent</span>
+            </div>
+            <h3>agent-from-scratch</h3>
+            <p class="card-desc">從 LLM API 到 Agent 的分層實作：HTTP、串流、工具呼叫、Agent Loop、Context 管理與可靠性評測，逐層理解 Agent 核心機制。</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Tool Use</span><span class="tag">Agent</span>
+            </div>
+            <div class="card-foot">
+              <div class="links">
+                <a class="link" href="https://github.com/chang036/_se/tree/main/HW12" target="_blank" rel="noopener noreferrer">原始碼</a>
+                <a class="link link-muted" href="https://github.com/chang036/_se/blob/main/HW12/README.md" target="_blank" rel="noopener noreferrer">說明文件</a>
+              </div>
+              <span class="meta-small">第 12 週</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">SUMMARY</div>
+            <h2>課程總表</h2>
+            <p>彙整期中與期末階段的作業項目與連結，對應本學期的學習進度。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" aria-label="課程作業總表">
+          <table>
+            <thead>
+              <tr>
+                <th>週次</th>
+                <th>作業 / 主題</th>
+                <th>階段</th>
+                <th>類型</th>
+                <th>入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-num">01</td>
+                <td class="td-name">curlike（HTTP CLI 客戶端）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>CLI / 工具</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW1" target="_blank" rel="noopener noreferrer">HW1</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">02</td>
+                <td class="td-name">NQU Campus 教務系統</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web 應用</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW2" target="_blank" rel="noopener noreferrer">HW2</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">03</td>
+                <td class="td-name">軟體專案（Simplified 3C Product Manual）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>獨立專案</td>
+                <td class="td-link"><a href="https://github.com/chang036/Simplified-3C-Product-Manual" target="_blank" rel="noopener noreferrer">Repo</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">04</td>
+                <td class="td-name">git flow 練習</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>版本控制</td>
+                <td class="td-link"><a href="https://github.com/chang036/git-examples" target="_blank" rel="noopener noreferrer">git-examples</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">06</td>
+                <td class="td-name">Docker 微服務示範</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>系統 / 部署</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW6" target="_blank" rel="noopener noreferrer">HW6</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">07</td>
+                <td class="td-name">TodoList 測試專案</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>系統 / 測試</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW7" target="_blank" rel="noopener noreferrer">HW7</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">08</td>
+                <td class="td-name">3C 操作小幫手（PWA）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web / PWA</td>
+                <td class="td-link"><a href="./HW8/" target="_blank" rel="noopener noreferrer">Demo</a> <span style="color:#98a4b3">/</span> <a href="https://github.com/chang036/_se/tree/main/HW8" target="_blank" rel="noopener noreferrer">原始碼</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">09</td>
+                <td class="td-name">匯率換算機（React + Vite）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web 應用</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW9" target="_blank" rel="noopener noreferrer">HW9</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">10</td>
+                <td class="td-name">cfquick（Cloudflare CLI）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>CLI / 工具</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW10" target="_blank" rel="noopener noreferrer">HW10</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">11</td>
+                <td class="td-name">Weather Alarm（合併提交作業 README）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>App / 獨立專案</td>
+                <td class="td-link"><a href="https://github.com/chang036/weather-alarm/blob/master/README.md" target="_blank" rel="noopener noreferrer">README</a> <span style="color:#98a4b3">/</span> <a href="https://github.com/chang036/weather-alarm" target="_blank" rel="noopener noreferrer">Repo</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">12</td>
+                <td class="td-name">agent-from-scratch（LLM API → Agent）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>AI / Agent</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW12" target="_blank" rel="noopener noreferrer">HW12</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">13</td>
+                <td class="td-name">學習 Lean 數學證明</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>形式化 / 證明</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/blob/main/lean-minilib-README.md" target="_blank" rel="noopener noreferrer">README</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">ABOUT</div>
+            <h2>關於本站</h2>
+            <p>本頁定位為課程作品的導覽入口，集中整理各項作業的重點與存取方式。</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>網站定位</h3>
+            <p>這是一個「作品入口整合站」，不是把所有作業硬塞進同一個系統，而是依作業性質提供最合適的入口：可執行的網頁直接開啟，其餘以原始碼與文件說明呈現。</p>
+          </div>
+          <div class="info-card">
+            <h3>內容涵蓋</h3>
+            <ul>
+              <li>CLI / 工具：curlike、cfquick</li>
+              <li>Web 應用：教務系統、PWA、React</li>
+              <li>系統 / 測試：Docker、Playwright</li>
+              <li>AI / Agent：分層實作與可靠性</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>使用方式</h3>
+            <p>透過上方「分類篩選」瀏覽作品卡片，或由「課程總表」依週次查找。每個項目皆可連回 GitHub 查看完整內容與實作細節。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div><strong>現代軟體工程</strong>｜課程作品總入口</div>
+        <div style="margin-top:6px;">張程翔（111210536） · 115 學年上學期 · 金門大學資訊工程學系</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/chang036/_se" target="_blank" rel="noopener noreferrer">chang036/_se</a>
+        <a href="https://github.com/chang036" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-cat]'));
+      var countNum = document.getElementById('countNum');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+
+      function applyFilter(filter) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute('data-cat') === filter;
+          card.style.display = match ? '' : 'none';
+          if (match) shown++;
+        });
+        if (countNum) countNum.textContent = String(shown);
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === filter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      // Active nav link on scroll (lightweight)
+      var sections = ['works', 'summary', 'about']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function syncNav() {
+        var current = 'works';
+        var offset = 120;
+        sections.forEach(function (sec) {
+          if (sec.getBoundingClientRect().top <= offset) current = sec.id;
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      syncNav();
+    })();
+  </script>
+</body>
+</html>              <div class="links">
+                <a class="link" href="https://github.com/chang036/_se/tree/main/HW9" target="_blank" rel="noopener noreferrer">原始碼</a>
+                <a class="link link-muted" href="https://github.com/chang036/_se/blob/main/HW9/README.md" target="_blank" rel="noopener noreferrer">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 9 週</span>
+            </div>
+          </article>
+
+          <!-- HW10 -->
+          <article class=\"card\" data-cat=\"cli\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW10</span>
+              <span class=\"badge badge-cli\">CLI / 工具</span>
+            </div>
+            <h3>cfquick</h3>
+            <p class=\"card-desc\">零相依的 Cloudflare CLI 小工具（純 Node.js），可快速查詢帳號/網域、列出 DNS 紀錄與清除快取，安裝與審閱成本低。</p>
+            <div class=\"tags\">
+              <span class=\"tag\">Node.js</span><span class=\"tag\">Cloudflare API</span><span class=\"tag\">Zero-dependency</span>
+            </div>
+            <div class=\"card-foot\">
+              <div class=\"links\">
+                <a class=\"link\" href=\"https://github.com/chang036/_se/tree/main/HW10\" target=\"_blank\" rel=\"noopener noreferrer\">原始碼</a>
+                <a class=\"link link-muted\" href=\"https://github.com/chang036/_se/blob/main/HW10/README.md\" target=\"_blank\" rel=\"noopener noreferrer\">說明文件</a>
+              </div>
+              <span class=\"meta-small\">第 10 週</span>
+            </div>
+          </article>
+
+          <!-- HW11 (external) -->
+          <article class=\"card\" data-cat=\"web\">
+            <div class=\"card-top\">
+              <span class=\"card-id\">HW11</span>
+              <span class=\"badge badge-ext\">Web / 獨立 Repo</span>
+            </div>
+            <h3>個人部落格（Blog）</h3>
+            <p class=\"card-desc\">獨立於本 repo 的個人部落格專案，作為課程中的實作與內容整理成果，提供線上閱讀入口。</p>
+            <div class="tags">
+              <span class="tag">Blog</span><span class="tag">GitHub Pages</span><span class="tag">獨立專案</span>
+            </div>
+            <div class="card-foot">
+              <div class="links">
+                <a class="link link-demo" href="https://chang036.github.io/chang036-blog/" target="_blank" rel="noopener noreferrer"><span class="dot" aria-hidden="true"></span>開啟網站</a>
+                <a class="link" href="https://github.com/chang036/chang036-blog" target="_blank" rel="noopener noreferrer">原始碼</a>
+              </div>
+              <span class="meta-small">第 11 週</span>
+            </div>
+          </article>
+
+          <!-- HW12 -->
+          <article class="card" data-cat="ai">
+            <div class="card-top">
+              <span class="card-id">HW12</span>
+              <span class="badge badge-ai">AI / Agent</span>
+            </div>
+            <h3>agent-from-scratch</h3>
+            <p class="card-desc">從 LLM API 到 Agent 的分層實作：HTTP、串流、工具呼叫、Agent Loop、Context 管理與可靠性評測，逐層理解 Agent 核心機制。</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Tool Use</span><span class="tag">Agent</span>
+            </div>
+            <div class="card-foot">
+              <div class="links">
+                <a class="link" href="https://github.com/chang036/_se/tree/main/HW12" target="_blank" rel="noopener noreferrer">原始碼</a>
+                <a class="link link-muted" href="https://github.com/chang036/_se/blob/main/HW12/README.md" target="_blank" rel="noopener noreferrer">說明文件</a>
+              </div>
+              <span class="meta-small">第 12 週</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">SUMMARY</div>
+            <h2>課程總表</h2>
+            <p>彙整期中與期末階段的作業項目與連結，對應本學期的學習進度。</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" aria-label="課程作業總表">
+          <table>
+            <thead>
+              <tr>
+                <th>週次</th>
+                <th>作業 / 主題</th>
+                <th>階段</th>
+                <th>類型</th>
+                <th>入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-num">01</td>
+                <td class="td-name">curlike（HTTP CLI 客戶端）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>CLI / 工具</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW1" target="_blank" rel="noopener noreferrer">HW1</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">02</td>
+                <td class="td-name">NQU Campus 教務系統</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web 應用</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW2" target="_blank" rel="noopener noreferrer">HW2</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">03</td>
+                <td class="td-name">軟體專案（Simplified 3C Product Manual）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>獨立專案</td>
+                <td class="td-link"><a href="https://github.com/chang036/Simplified-3C-Product-Manual" target="_blank" rel="noopener noreferrer">Repo</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">04</td>
+                <td class="td-name">git flow 練習</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>版本控制</td>
+                <td class="td-link"><a href="https://github.com/chang036/git-examples" target="_blank" rel="noopener noreferrer">git-examples</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">06</td>
+                <td class="td-name">Docker 微服務示範</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>系統 / 部署</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW6" target="_blank" rel="noopener noreferrer">HW6</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">07</td>
+                <td class="td-name">TodoList 測試專案</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>系統 / 測試</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW7" target="_blank" rel="noopener noreferrer">HW7</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">08</td>
+                <td class="td-name">3C 操作小幫手（PWA）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web / PWA</td>
+                <td class="td-link"><a href="./HW8/" target="_blank" rel="noopener noreferrer">Demo</a> <span style="color:#98a4b3">/</span> <a href="https://github.com/chang036/_se/tree/main/HW8" target="_blank" rel="noopener noreferrer">原始碼</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">09</td>
+                <td class="td-name">匯率換算機（React + Vite）</td>
+                <td><span class="pill pill-mid">期中</span></td>
+                <td>Web 應用</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW9" target="_blank" rel="noopener noreferrer">HW9</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">10</td>
+                <td class="td-name">cfquick（Cloudflare CLI）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>CLI / 工具</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW10" target="_blank" rel="noopener noreferrer">HW10</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">11</td>
+                <td class="td-name">Weather Alarm（合併提交作業 README）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>App / 獨立專案</td>
+                <td class="td-link"><a href="https://github.com/chang036/weather-alarm/blob/master/README.md" target="_blank" rel="noopener noreferrer">README</a> <span style="color:#98a4b3">/</span> <a href="https://github.com/chang036/weather-alarm" target="_blank" rel="noopener noreferrer">Repo</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">12</td>
+                <td class="td-name">agent-from-scratch（LLM API → Agent）</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>AI / Agent</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/tree/main/HW12" target="_blank" rel="noopener noreferrer">HW12</a></td>
+              </tr>
+              <tr>
+                <td class="td-num">13</td>
+                <td class="td-name">學習 Lean 數學證明</td>
+                <td><span class="pill pill-fin">期末</span></td>
+                <td>形式化 / 證明</td>
+                <td class="td-link"><a href="https://github.com/chang036/_se/blob/main/lean-minilib-README.md" target="_blank" rel="noopener noreferrer">README</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">ABOUT</div>
+            <h2>關於本站</h2>
+            <p>本頁定位為課程作品的導覽入口，集中整理各項作業的重點與存取方式。</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>網站定位</h3>
+            <p>這是一個「作品入口整合站」，不是把所有作業硬塞進同一個系統，而是依作業性質提供最合適的入口：可執行的網頁直接開啟，其餘以原始碼與文件說明呈現。</p>
+          </div>
+          <div class="info-card">
+            <h3>內容涵蓋</h3>
+            <ul>
+              <li>CLI / 工具：curlike、cfquick</li>
+              <li>Web 應用：教務系統、PWA、React</li>
+              <li>系統 / 測試：Docker、Playwright</li>
+              <li>AI / Agent：分層實作與可靠性</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>使用方式</h3>
+            <p>透過上方「分類篩選」瀏覽作品卡片，或由「課程總表」依週次查找。每個項目皆可連回 GitHub 查看完整內容與實作細節。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div><strong>現代軟體工程</strong>｜課程作品總入口</div>
+        <div style="margin-top:6px;">張程翔（111210536） · 115 學年上學期 · 金門大學資訊工程學系</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/chang036/_se" target="_blank" rel="noopener noreferrer">chang036/_se</a>
+        <a href="https://github.com/chang036" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-filter]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-cat]'));
+      var countNum = document.getElementById('countNum');
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+
+      function applyFilter(filter) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute('data-cat') === filter;
+          card.style.display = match ? '' : 'none';
+          if (match) shown++;
+        });
+        if (countNum) countNum.textContent = String(shown);
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-filter') === filter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      // Active nav link on scroll (lightweight)
+      var sections = ['works', 'summary', 'about']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function syncNav() {
+        var current = 'works';
+        var offset = 120;
+        sections.forEach(function (sec) {
+          if (sec.getBoundingClientRect().top <= offset) current = sec.id;
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      syncNav();
+    })();
+  </script>
+</body>
+</html>
